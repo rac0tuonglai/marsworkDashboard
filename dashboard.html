@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Robot Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+
+<body>
+
+<div class="dashboard">
+<!--sliders-->
+<div class="sliders">
+
+  <h3>Slider Control</h3>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J1</label>
+      <span id="j1_val">0</span>
+    </div>
+    <input id="j1" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J2</label>
+      <span id="j2_val">0</span>
+    </div>
+    <input id="j2" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J3</label>
+      <span id="j3_val">0</span>
+    </div>
+    <input id="j3" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J4</label>
+      <span id="j4_val">0</span>
+    </div>
+    <input id="j4" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J5</label>
+      <span id="j5_val">0</span>
+    </div>
+    <input id="j5" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>J6</label>
+      <span id="j6_val">0</span>
+    </div>
+    <input id="j6" type="range" min="-3.14" max="3.14" step="0.01" value="0">
+  </div>
+
+  <div class="slider-group">
+    <div class="slider-top">
+      <label>Gripper</label>
+      <span id="gripper_val">0</span>
+    </div>
+    <input id="gripper" type="range" min="0" max="1" step="0.01" value="0">
+  </div>
+
+  <div id="status">Status: ready</div>
+
+</div>
+
+<!--joystick-->
+<div class="joystick">
+
+  <h3>Joystick 1</h3>
+
+  <div id="joy1" class="joypad"></div>
+
+  <div class="joy-info">
+
+    <div>X/Y Position</div>
+
+  </div>
+
+</div>
+
+<div class="joystick">
+
+  <h3>Joystick 2</h3>
+
+  <div id="joy2" class="joypad"></div>
+
+  <div class="joy-info">
+
+    <div>Z/Yaw</div>
+
+  </div>
+
+</div>
+
+<div class="joystick">
+
+  <h3>Joystick 3</h3>
+
+  <div id="joy3" class="joypad"></div>
+
+  <div class="joy-info">
+
+    <div>Pitch/Roll</div>
+
+  </div>
+
+</div>
+
+  <!--rviz-->
+  <div class="rviz">
+
+    <div id="viewer"></div>
+
+</div>
+
+  <!--camera-->
+  <div class="camera">
+    Camera Frame
+  </div>
+
+  <!--tcp-->
+  <div class="tcp">
+
+    <h3>TCP Pose</h3>
+
+    <div class="tcp-grid">
+
+      <div class="tcp-card">
+
+        <h4>Position</h4>
+
+        <div>X &nbsp;&nbsp;&nbsp; 0.450 m</div>
+        <div>Y &nbsp;&nbsp;&nbsp; 0.120 m</div>
+        <div>Z &nbsp;&nbsp;&nbsp; 0.300 m</div>
+
+      </div>
+
+      <div class="tcp-card">
+
+        <h4>Orientation</h4>
+
+		<div>Roll&nbsp;&nbsp;10&deg;</div>
+		<div>Pitch&nbsp;&nbsp;20&deg;</div>
+		<div>Yaw&nbsp;&nbsp;90&deg;</div>
+      </div>
+
+    </div>
+
+    <div class="matrix">
+
+      <h4>4x4 Transform Matrix</h4>
+
+      <table>
+
+        <tr>
+          <td>0.000</td>
+          <td>-1.000</td>
+          <td>0.000</td>
+          <td>0.450</td>
+        </tr>
+
+        <tr>
+          <td>1.000</td>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>0.120</td>
+        </tr>
+
+        <tr>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>1.000</td>
+          <td>0.300</td>
+        </tr>
+
+        <tr>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>0.000</td>
+          <td>1.000</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!--actions buttons-->
+  <div class="actions">
+
+    <h3>Actions</h3>
+
+    <div class="button-grid">
+
+      <button onclick="applyPreset('home')">HOME</button>
+      <button onclick="applyPreset('pick')">PICK</button>
+
+      <button onclick="applyPreset('place')">PLACE</button>
+      <button onclick="applyPreset('ready')">READY</button>
+
+    </div>
+
+  </div>
+
+  <!--trajectory buttons-->
+  <div class="trajectory">
+
+    <h3>Trajectory</h3>
+
+    <div class="button-grid">
+
+      <button>SET START</button>
+      <button>SET GOAL</button>
+
+      <button>PLAY</button>
+      <button>RESET</button>
+
+    </div>
+
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/eventemitter2@6.4.5/lib/eventemitter2.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/roslib/build/roslib.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.89.0/build/three.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/ros3d@1.0.1/build/ros3d.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/nipplejs"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

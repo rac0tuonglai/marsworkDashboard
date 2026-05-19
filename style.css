@@ -1,0 +1,322 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+
+  zoom: 0.82;
+}
+
+/*dashboard grid*/
+.dashboard {
+
+  display: grid;
+
+  grid-template-columns:
+    340px
+    1fr
+    1fr
+    1fr;
+
+  grid-template-rows:
+    300px
+    520px
+    260px;
+
+  gap: 10px;
+
+  padding: 10px;
+
+  min-width: 1800px;
+}
+
+/*panels*/
+
+.sliders,
+.joystick,
+.rviz,
+.camera,
+.tcp,
+.actions,
+.trajectory {
+
+  background: #f7f7f7;
+
+  border: 1px solid #ececec;
+
+  box-sizing: border-box;
+}
+
+/*titles*/
+h3 {
+
+  margin-top: 0;
+
+  margin-bottom: 14px;
+
+  color: #58b8ff;
+
+  font-size: 20px;
+}
+
+/*sliders*/
+.sliders {
+
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  padding: 18px;
+
+  overflow-y: auto;
+}
+
+.sliders label {
+
+  display: block;
+
+  margin-top: 14px;
+  margin-bottom: 6px;
+
+  font-size: 16px;
+}
+
+.sliders input[type="range"] {
+
+  width: 100%;
+}
+
+#status {
+
+  margin-top: 20px;
+
+  font-size: 18px;
+}
+
+/*joysticks*/
+.joystick {
+
+  padding: 12px;
+}
+
+.joystick:nth-of-type(2) {
+
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.joystick:nth-of-type(3) {
+
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.joystick:nth-of-type(4) {
+
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.joypad {
+
+  width: 100%;
+  height: 200px;
+
+  position: relative;
+
+  background: #eef3f8;
+}
+
+.joy-label {
+
+  margin-top: 10px;
+
+  font-size: 16px;
+}
+
+/*rviz*/
+.rviz {
+
+  grid-column: 2;
+  grid-row: 2;
+
+  border: 3px solid #999;
+
+  border-radius: 10px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 24px;
+  color: #666;
+}
+
+/*camera*/
+.camera {
+
+  grid-column: 3;
+  grid-row: 2;
+
+  border: 3px solid #999;
+
+  border-radius: 10px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 24px;
+  color: #666;
+}
+
+/*tcp*/
+.tcp {
+
+  grid-column: 4;
+  grid-row: 2;
+
+  padding: 16px;
+
+  overflow: auto;
+}
+
+.tcp-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.tcp-card {
+
+  background: #fafafa;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  padding: 14px;
+}
+
+.tcp-card h4 {
+
+  margin-top: 0;
+  margin-bottom: 12px;
+
+  font-size: 18px;
+}
+
+.tcp-card div {
+
+  margin-bottom: 12px;
+
+  font-size: 16px;
+}
+
+.matrix {
+
+  margin-top: 16px;
+
+  background: #fafafa;
+
+  border: 1px solid #ddd;
+
+  padding: 12px;
+}
+
+.matrix h4 {
+
+  margin-top: 0;
+}
+
+.matrix table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.matrix td {
+
+  border: 1px solid #ccc;
+
+  padding: 8px;
+
+  text-align: center;
+
+  font-family: monospace;
+
+  font-size: 14px;
+}
+
+.actions {
+
+  grid-column: 2;
+  grid-row: 3;
+
+  padding: 14px;
+}
+
+.trajectory {
+
+  grid-column: 3;
+  grid-row: 3;
+
+  padding: 14px;
+}
+
+.button-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+}
+
+button {
+
+  height: 72px;
+
+  border: none;
+
+  background: #4a90e2;
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+button:hover {
+
+  background: #3f84d3;
+}
+
+.joy-info {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-top: 14px;
+
+  font-size: 18px;
+}
+
+.joy-info b {
+
+  font-size: 20px;
+}
+
+#viewer {
+  width: 100%;
+  height: 100%;
+}
